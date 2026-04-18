@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/todo.css' %}">
+</head>
+<body>
+    <div class="container">
+    <h2>Todo App</h2>
+
+<a href="{% url 'todo_add' %}" class="add-btn">Add Task</a>
+
+<ul>
+    {% for i in object_list %}
+    <li>
+        <div class="task">
+       <strong>{{ i.note }}</strong> 
+
+        {% if i.completed %}
+            <span class="done">Completed</span>
+        {% else %}
+            <span class="pending">Pending</span>
+        {% endif %}
+    
+    </div>
+    
+    <div class="actions">
+        <a href="{% url 'todo_update' i.id %}">Edit</a>
+        <a href="{% url 'todo_delete' i.id %}">Delete</a>
+    </div>
+    </li>
+    {% endfor %}
+</ul>
+<p id="logout"><a href="/login/">Logout</a></p>
+
+</div>
+</body>
+</html>
+

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/todo.css' %}">
+</head>
+<body>
+<div class="container">
+<H2>Delete Task</H2>
+
+<p id="del-p">Are You Sure you want to Delete "{{ object }}"?</p> <br>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="delete">Yes</button>
+</form>
+
+<a href="{% url 'todo_list' %}" class="cancel">Cancel</a>
+</div>
+</body>
+</html>
+
